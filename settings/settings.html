@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Joomla Recon Settings</title>
+    <link rel="stylesheet" href="settings.css" />
+</head>
+
+<body>
+    <main class="settings-app">
+        <header>
+            <h1>Joomla Recon Settings</h1>
+            <p>Configure scan depth and finding severity behavior.</p>
+        </header>
+
+        <section class="card">
+            <h2>Scan Options</h2>
+
+            <label class="row checkbox-row">
+                <input type="checkbox" id="enable-api-doc-crawl" />
+                <span>Enable API documentation crawling</span>
+            </label>
+
+            <label class="row checkbox-row">
+                <input type="checkbox" id="enable-database-detection" />
+                <span>Enable database detection checks</span>
+            </label>
+
+            <label class="row checkbox-row">
+                <input type="checkbox" id="enable-differential-probing" />
+                <span>Enable differential probing for admin/API endpoints</span>
+            </label>
+
+            <label class="row">
+                <span>Probe timeout (ms)</span>
+                <input type="number" id="timeout-ms" min="1000" max="20000" step="500" />
+            </label>
+
+            <label class="row">
+                <span>Username leakage severity</span>
+                <select id="username-severity">
+                    <option value="Critical">Critical</option>
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+            </label>
+        </section>
+
+        <section class="actions">
+            <button id="save-btn" type="button">Save Settings</button>
+            <button id="reset-btn" type="button" class="secondary">Reset Defaults</button>
+        </section>
+
+        <section class="card">
+            <h2>Vulnerability Database</h2>
+            <p class="card-note">
+                Uses bundled JSON by default, and can be updated from trusted remote feeds in one click.
+            </p>
+            <div class="actions">
+                <button id="update-db-btn" type="button">Update From Feed</button>
+            </div>
+            <p id="db-meta" class="meta">No dynamic DB update has been applied yet.</p>
+        </section>
+
+        <p id="status" aria-live="polite">Ready.</p>
+    </main>
+
+    <script src="settings.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,170 @@
+{
+  "last_updated": "2026-03-15",
+  "vel_last_updated": "2026-03",
+  "core": {
+    "6.0.2": {
+      "vulnerable": false,
+      "notes": "Latest security & bugfix release (Jan 2026) – fixes multiple XSS vectors",
+      "fixed_cves": [
+        "CVE-2025-63082",
+        "CVE-2025-63083"
+      ],
+      "cvss": null,
+      "references": [
+        "https://developer.joomla.org/security-centre/1016-20260101-core-inadequate-content-filtering-for-data-urls.html"
+      ]
+    },
+    "6.0.1": {
+      "vulnerable": true,
+      "notes": "Multiple XSS issues in pagebreak plugin, data URLs, output escaping",
+      "cves": [
+        "CVE-2025-63082",
+        "CVE-2025-63083"
+      ],
+      "severity": "medium",
+      "cvss": 5.9,
+      "exploit_type": "XSS",
+      "fixed_in": "6.0.2",
+      "affected": "6.0.0 - 6.0.1",
+      "references": [
+        "https://developer.joomla.org/security-centre.html"
+      ]
+    },
+    "5.4.2": {
+      "vulnerable": false,
+      "notes": "Security & bugfix release (Jan 2026) addressing XSS in HTML filter / data URLs",
+      "fixed_cves": [
+        "CVE-2025-63082",
+        "CVE-2025-63083"
+      ],
+      "references": [
+        "https://www.joomla.org/announcements/release-news/5942-joomla-6-0-2-and-5-4-2-security-bugfix-release.html"
+      ]
+    },
+    "5.3.4": {
+      "vulnerable": false,
+      "notes": "Patched user enumeration in passkey auth + earlier XSS",
+      "fixed_cves": [
+        "CVE-2025-54477",
+        "CVE-2025-54476"
+      ],
+      "references": [
+        "https://developer.joomla.org/security-centre/1011-20250902-core-user-enumeration-in-passkey-authentication-method.html"
+      ]
+    },
+    "5.3.3": {
+      "vulnerable": true,
+      "notes": "User enumeration via passkey auth (observable discrepancy)",
+      "cves": [
+        "CVE-2025-54477"
+      ],
+      "severity": "medium",
+      "cvss": 5.3,
+      "exploit_type": "Info Leak / User Enumeration",
+      "fixed_in": "5.3.4",
+      "affected": "5.0.0 - 5.3.3"
+    },
+    "5.2.6": {
+      "vulnerable": true,
+      "notes": "MFA/2FA bypass due to insufficient state checks",
+      "cves": [
+        "CVE-2025-25227"
+      ],
+      "severity": "high",
+      "cvss": 7.5,
+      "exploit_type": "Authentication Bypass",
+      "fixed_in": "5.3.0 or patch",
+      "affected": "up to 5.2.5 / 4.4.12"
+    },
+    "5.2.0": {
+      "vulnerable": true,
+      "notes": "Multiple issues including earlier SQLi patterns and XSS",
+      "cves": [
+        "CVE-2025-25226",
+        "CVE-2025-25227"
+      ],
+      "severity": "high"
+    }
+  },
+  "components": {
+    "com_users": {
+      "notes": "Core – often targeted for brute-force, enumeration",
+      "versions": {
+        "<5.3.4": "User enumeration via passkey (CVE-2025-54477)"
+      },
+      "severity": "medium"
+    },
+    "com_easyblog": {
+      "versions": {
+        "<5.0": "Known XSS vectors (older reports)",
+        "<=6.0.5": "Potential stored XSS if unpatched"
+      },
+      "exploit_link": "Check extensions.joomla.org/vulnerable-extensions",
+      "severity": "medium",
+      "popular": true
+    },
+    "com_virtuemart": {
+      "versions": {
+        "<4.2.x": "Multiple SQLi / XSS in older releases (2024–2025 reports)",
+        "<=4.8.0": "File upload / auth issues in some forks"
+      },
+      "severity": "high",
+      "popular": true,
+      "notes": "Very widely used e-commerce → high risk if outdated"
+    },
+    "com_rsform": {
+      "versions": {
+        "<=3.x old": "Form-related XSS / injection if custom fields misused",
+        "<=1.9.x": "Potential in submission handling"
+      },
+      "severity": "medium",
+      "popular": true
+    },
+    "com_akeeba": {
+      "notes": "Backup component – if misconfigured exposes backups",
+      "misconfig": "Exposed backup files (e.g., site-backup.jpa in root)",
+      "severity": "critical_if_misconfig",
+      "popular": true
+    },
+    "com_sppagebuilder": {
+      "versions": {
+        "<5.x recent": "Page builder → potential XSS in custom HTML modules"
+      },
+      "severity": "medium",
+      "popular": true
+    }
+  },
+  "misconfigs": [
+    {
+      "type": "Exposed Administrator",
+      "check": "/administrator exists and returns 200 without redirect",
+      "risk": "high",
+      "notes": "Allows brute-force / enumeration attacks"
+    },
+    {
+      "type": "Configuration Backup",
+      "check": "/configuration.php.old or /configuration.php.bak returns 200",
+      "risk": "critical",
+      "notes": "Exposes DB credentials"
+    },
+    {
+      "type": "Debug Mode Enabled",
+      "check": "JDEBUG defined or error pages show stack traces",
+      "risk": "medium",
+      "notes": "Path disclosure, extra info for attackers"
+    },
+    {
+      "type": "Installation Folder Present",
+      "check": "/installation exists",
+      "risk": "critical",
+      "notes": "Allows re-install / takeover"
+    },
+    {
+      "type": "XML-RPC or API Exposure",
+      "check": "/api exists or json responses leak version",
+      "risk": "medium",
+      "notes": "Potential for unauth API abuse"
+    }
+  ],
+  "notes": "This DB is a starting point. For production: fetch updates from GitHub repo or parse https://developer.joomla.org/security-centre.html RSS. Cross-reference with https://extensions.joomla.org/vulnerable-extensions/ for extensions."
+}

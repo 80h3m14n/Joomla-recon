@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Joomla Recon</title>
+    <link rel="stylesheet" href="popup.css" />
+</head>
+
+<body>
+    <div class="panel-bg"></div>
+    <div class="panel-grain"></div>
+
+    <main class="app">
+        <header class="hero">
+            <div class="hero-brand">
+                <div class="logo">JR</div>
+                <div>
+                    <h1>Joomla Recon</h1>
+                    <p>Defensive exposure scanner</p>
+                </div>
+            </div>
+            <button id="scan-btn" class="scan-button" type="button">Run Scan</button>
+        </header>
+
+        <section class="actions">
+            <button id="export-btn" class="action-btn" type="button" disabled>Export JSON</button>
+            <button id="settings-btn" class="action-btn" type="button">Settings</button>
+        </section>
+
+        <section class="stats" id="status-card">
+            <article>
+                <h2>Target</h2>
+                <p id="target-url">Current tab</p>
+            </article>
+            <article>
+                <h2>Joomla</h2>
+                <p id="joomla-state">Unknown</p>
+            </article>
+            <article>
+                <h2>Version</h2>
+                <p id="joomla-version">-</p>
+            </article>
+            <article>
+                <h2>Risk Score</h2>
+                <p id="risk-score">0 / 100</p>
+            </article>
+        </section>
+
+        <section class="summary hidden" id="results">
+            <h3>Summary</h3>
+            <p id="detection-summary">No scan has been run yet.</p>
+            <p class="confidence">Confidence: <span id="confidence-value">0%</span></p>
+        </section>
+
+        <section class="metrics hidden" id="metrics-card">
+            <div class="section-title-row">
+                <h3>Metrics</h3>
+                <span>Rolling local totals</span>
+            </div>
+            <div class="metrics-grid">
+                <article class="metric-item">
+                    <h4>Total Scans / Week</h4>
+                    <p id="metric-total-scans-week">0</p>
+                </article>
+                <article class="metric-item">
+                    <h4>Joomla Detection Rate</h4>
+                    <p id="metric-detection-rate">0%</p>
+                </article>
+                <article class="metric-item">
+                    <h4>Average Findings / Site</h4>
+                    <p id="metric-average-findings">0</p>
+                </article>
+                <article class="metric-item">
+                    <h4>High Severity Rate</h4>
+                    <p id="metric-high-severity-rate">0%</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="methods hidden" id="methods-card">
+            <div class="section-title-row">
+                <h3>Detection Methods</h3>
+                <span id="methods-hit-count">0 / 12 positive</span>
+            </div>
+            <div id="methods-list" class="methods-list"></div>
+        </section>
+
+        <section class="findings hidden" id="findings-card">
+            <div class="section-title-row">
+                <h3>Findings</h3>
+                <label class="filter-toggle" for="high-critical-only">
+                    <input id="high-critical-only" type="checkbox" />
+                    <span>Critical/High only</span>
+                </label>
+            </div>
+            <div class="findings-meta-row">
+                <span id="findings-count">0 item(s)</span>
+            </div>
+            <div id="findings-list" class="findings-list"></div>
+        </section>
+
+        <section id="loading" class="loading hidden" aria-live="polite">
+            <div class="spinner"></div>
+            <p>Running reconnaissance checks...</p>
+        </section>
+
+        <section id="error-card" class="error hidden">
+            <h3>Scan Error</h3>
+            <p id="status-text">Unable to run scan.</p>
+        </section>
+
+        <section id="connection-help" class="connection-help hidden">
+            <h3>Connection Tip</h3>
+            <p>
+                The page script may not be attached yet. Reload the current tab and run scan again.
+            </p>
+            <button id="reload-page-btn" class="action-btn" type="button">Reload Page</button>
+        </section>
+
+        <footer class="footer">
+            <span>v0.0.1</span>
+            <span id="scan-time">Waiting for scan</span>
+        </footer>
+    </main>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>

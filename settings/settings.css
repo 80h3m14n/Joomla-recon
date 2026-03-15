@@ -1,0 +1,105 @@
+:root {
+  --bg: #0d1218;
+  --panel: #172332;
+  --line: rgba(162, 190, 222, 0.25);
+  --text: #e8f2ff;
+  --muted: #a8c0dc;
+  --accent: #ff8f3e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: radial-gradient(circle at 10% 10%, #1f2f45 0%, var(--bg) 55%);
+  color: var(--text);
+}
+
+.settings-app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px 18px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+header p {
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.card {
+  margin-top: 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(23, 35, 50, 0.86);
+  padding: 18px;
+}
+
+.card h2 {
+  margin-top: 0;
+  font-size: 19px;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.checkbox-row {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+input[type="number"],
+select {
+  background: #101824;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 10px;
+}
+
+.actions {
+  margin-top: 18px;
+  display: flex;
+  gap: 10px;
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 600;
+  cursor: pointer;
+  background: linear-gradient(135deg, #ffad62 0%, var(--accent) 100%);
+  color: #1f1206;
+}
+
+button.secondary {
+  background: #23384f;
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+
+#status {
+  margin-top: 14px;
+  color: var(--muted);
+}
+
+.card-note,
+.meta {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}

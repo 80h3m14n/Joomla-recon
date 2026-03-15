@@ -1,0 +1,24 @@
+{
+    "name": "joomla-recon",
+    "version": "0.0.1",
+    "description": "Defensive browser extension that detects Joomla CMS websites and scans for security leaks",
+    "scripts": {
+        "build": "echo 'Build process to be implemented'",
+        "test": "echo 'Test process to be implemented'",
+        "lint": "echo 'Linting process to be implemented'"
+    },
+    "devDependencies": {},
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/yourusername/Joomla-recon"
+    },
+    "keywords": [
+        "joomla",
+        "security",
+        "browser-extension",
+        "cms-detection",
+        "vulnerability-scanner"
+    ],
+    "author": "80h3m14n",
+    "license": "MIT"
+}

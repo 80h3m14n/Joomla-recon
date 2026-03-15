@@ -1,0 +1,51 @@
+{
+    "manifest_version": 3,
+    "name": "JoomScan Browser Scanner",
+    "version": "1.0.0",
+    "description": "Modern Joomla vulnerability scanner (updated from OWASP JoomScan)",
+    "icons": {
+        "128": "icons/icon-128.png",
+        "48": "icons/icon-48.png",
+        "16": "icons/icon-16.png"
+    },
+    "action": {
+        "default_popup": "popup/popup.html",
+        "default_title": "Scan current Joomla site"
+    },
+    "options_ui": {
+        "page": "settings/settings.html",
+        "open_in_tab": true
+    },
+    "background": {
+        "service_worker": "background.js"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "run_at": "document_end"
+        }
+    ],
+    "permissions": [
+        "activeTab",
+        "storage",
+        "scripting"
+    ],
+    "host_permissions": [
+        "<all_urls>"
+    ],
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "db/vulnerabilities.json"
+            ],
+            "matches": [
+                "<all_urls>"
+            ]
+        }
+    ]
+}
