@@ -4,7 +4,7 @@ A browser extension that detects Joomla CMS websites and scans for leaked userna
 
 > Version 0.0.1 15th March 2026
 
-💡Even with declining in Joomla popularity, many high-value or legacy Joomla sites remain in use, often running outdated, vulnerable components that are overlooked by generic tools, making them prime targets for attackers
+💡Even with the declining in Joomla popularity, many high-value or legacy Joomla sites remain in use, often running outdated, vulnerable components that are overlooked by generic tools, making them prime targets for attackers
 
 ## Features
 

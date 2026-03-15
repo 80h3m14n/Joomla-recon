@@ -37,6 +37,7 @@ const DEFAULT_SCAN_OPTIONS = {
 
 const COMMON_PATHS = [
   "/administrator/",
+  "/administrator/manifests/files/joomla.xml",
   "/components/",
   "/modules/",
   "/plugins/",
@@ -270,6 +271,7 @@ function extractVersion(text) {
     /Joomla!?\s*([0-9]+\.[0-9]+(?:\.[0-9]+)?)/i,
     /content="Joomla!?\s*([0-9]+\.[0-9]+(?:\.[0-9]+)?)/i,
     /joomla(?:-|_)?version["'\s:=]+([0-9]+\.[0-9]+(?:\.[0-9]+)?)/i,
+    /<version>\s*([0-9]+\.[0-9]+(?:\.[0-9]+)?)\s*<\/version>/i,
   ];
 
   for (const pattern of patterns) {

@@ -77,6 +77,25 @@ async function probePath(baseUrl, path, timeoutMs) {
       );
     }
 
+    // HEAD responses do not include a body, so fetch GET for body-based fingerprinting.
+    if (response.status > 0 && response.status < 400) {
+      try {
+        const getResponse = await fetchWithTimeout(
+          url,
+          {
+            method: "GET",
+            credentials: "include",
+            redirect: "follow",
+            cache: "no-store",
+          },
+          timeoutMs,
+        );
+        response = getResponse;
+      } catch {
+        // Keep HEAD response metadata if GET fails.
+      }
+    }
+
     const headers = {
       contentType: response.headers.get("content-type") || "",
       server: response.headers.get("server") || "",
